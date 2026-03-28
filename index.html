@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI技术简报 | 2026-03-28</title>
+  <meta name="description" content="每日自动聚合最新AI技术动态、大模型进展、行业资讯">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f0f1a;
+      --bg2: #1a1a2e;
+      --bg3: #16213e;
+      --border: #2a2a4a;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --accent: #6366f1;
+      --accent2: #8b5cf6;
+      --glow: rgba(99,102,241,0.3);
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* 顶部导航 */
+    .navbar {
+      background: rgba(26,26,46,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-meta {
+      font-size: 0.85rem;
+      color: var(--text2);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    /* Hero 区域 */
+    .hero {
+      background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 50%, #0d1b2a 100%);
+      padding: 60px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(99,102,241,0.08) 0%, transparent 60%);
+      animation: rotate 30s linear infinite;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+    .hero .subtitle {
+      color: var(--text2);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+    .hero .date-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px var(--glow);
+      margin-bottom: 24px;
+    }
+    .total-badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: var(--accent);
+      padding: 4px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* 热点标签 */
+    .hot-topics {
+      padding: 20px 24px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hot-label {
+      color: #f59e0b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .hot-tag {
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.2);
+      color: #fcd34d;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      cursor: default;
+      transition: all 0.2s;
+    }
+    .hot-tag:hover { background: rgba(245,158,11,0.2); transform: translateY(-1px); }
+    .hot-tag em { font-style: normal; opacity: 0.7; font-size: 0.75rem; }
+
+    /* 统计卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+      padding: 24px;
+      background: var(--bg2);
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .stat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .stat-num { font-size: 1.6rem; font-weight: 700; }
+    .stat-label { font-size: 0.75rem; color: var(--text2); margin-top: 4px; }
+
+    /* 分类过滤导航 */
+    .filter-nav {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .nav-btn .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      margin-left: 4px;
+    }
+
+    /* 搜索框 */
+    .search-wrap {
+      padding: 16px 24px 0;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px 10px 42px;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2394a3b8' viewBox='0 0 24 24'%3E%3Cpath d='M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z' stroke='%2394a3b8' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 14px center;
+      background-size: 18px;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--text2); }
+
+    /* 新闻卡片网格 */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+      padding: 24px;
+    }
+    .news-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      border-color: rgba(99,102,241,0.3);
+    }
+    .news-card.hidden { display: none; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 10px;
+    }
+    .card-cat {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .card-date { font-size: 0.78rem; color: var(--text2); }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-title:hover { color: #818cf8; }
+    .card-summary {
+      font-size: 0.84rem;
+      color: var(--text2);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .card-source { font-size: 0.78rem; color: var(--text2); }
+    .card-read-btn {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .card-read-btn:hover { color: #818cf8; }
+
+    /* 地区徽章 */
+    .region-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .region-badge.domestic {
+      background: rgba(231,76,60,0.12);
+      color: #e74c3c;
+      border: 1px solid rgba(231,76,60,0.25);
+    }
+    .region-badge.foreign {
+      background: rgba(41,128,185,0.12);
+      color: #2980b9;
+      border: 1px solid rgba(41,128,185,0.25);
+    }
+
+    /* 英文原标题 */
+    .card-title-en {
+      font-size: 0.76rem;
+      color: #475569;
+      font-style: italic;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: -4px;
+    }
+
+    /* 地区分类导航特殊样式 */
+    .nav-btn[data-cat="国内AI技术"].active { background: #e74c3c; border-color: #e74c3c; }
+    .nav-btn[data-cat="国外AI技术"].active { background: #2980b9; border-color: #2980b9; }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--text2);
+      display: none;
+    }
+    .empty-state.show { display: block; }
+
+    /* 页脚 */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text2);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* 动画 */
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+    .news-card { animation: fadeIn 0.4s ease both; }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.6rem; }
+      .news-grid { grid-template-columns: 1fr; padding: 12px; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="navbar">
+  <div class="logo">🤖 AI Daily Briefing</div>
+  <div class="nav-meta">
+    <span class="live-dot"></span>
+    自动更新 · 2026-03-28 23:14:28
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>AI 技术每日简报</h1>
+  <p class="subtitle">自动聚合全球最新 AI 技术动态 · 智能分类整理</p>
+  <div class="date-badge">📅 2026-03-28</div><br>
+  <span class="total-badge">共收录 93 条资讯</span>
+</section>
+
+<!-- 热点话题 -->
+<div class="hot-topics">
+  <span class="hot-label">🔥 今日热点</span>
+  <span class="hot-tag">#ai <em>34</em></span>
+<span class="hot-tag">#agent <em>6</em></span>
+<span class="hot-tag">#openai <em>3</em></span>
+<span class="hot-tag">#安全 <em>3</em></span>
+<span class="hot-tag">#google <em>2</em></span>
+<span class="hot-tag">#meta <em>2</em></span>
+<span class="hot-tag">#大模型 <em>2</em></span>
+<span class="hot-tag">#华为 <em>2</em></span>
+<span class="hot-tag">#gpt <em>1</em></span>
+<span class="hot-tag">#model <em>1</em></span>
+
+</div>
+
+<!-- 统计 -->
+<div class="stats-grid">
+  
+<div class="stat-card" onclick="filterCategory('国内AI技术')" style="border-top: 3px solid #e74c3c">
+  <div class="stat-icon">🇨🇳</div>
+  <div class="stat-num" style="color:#e74c3c">12</div>
+  <div class="stat-label">国内AI技术</div>
+</div>
+<div class="stat-card" onclick="filterCategory('国外AI技术')" style="border-top: 3px solid #2980b9">
+  <div class="stat-icon">🌍</div>
+  <div class="stat-num" style="color:#2980b9">12</div>
+  <div class="stat-label">国外AI技术</div>
+</div>
+<div class="stat-card" onclick="filterCategory('大模型')" style="border-top: 3px solid #6366f1">
+  <div class="stat-icon">🧠</div>
+  <div class="stat-num" style="color:#6366f1">5</div>
+  <div class="stat-label">大模型</div>
+</div>
+<div class="stat-card" onclick="filterCategory('AI应用')" style="border-top: 3px solid #06b6d4">
+  <div class="stat-icon">🤖</div>
+  <div class="stat-num" style="color:#06b6d4">6</div>
+  <div class="stat-label">AI应用</div>
+</div>
+<div class="stat-card" onclick="filterCategory('图像/视频')" style="border-top: 3px solid #f59e0b">
+  <div class="stat-icon">🎨</div>
+  <div class="stat-num" style="color:#f59e0b">1</div>
+  <div class="stat-label">图像/视频</div>
+</div>
+<div class="stat-card" onclick="filterCategory('开源工具')" style="border-top: 3px solid #10b981">
+  <div class="stat-icon">🔧</div>
+  <div class="stat-num" style="color:#10b981">1</div>
+  <div class="stat-label">开源工具</div>
+</div>
+<div class="stat-card" onclick="filterCategory('行业动态')" style="border-top: 3px solid #ef4444">
+  <div class="stat-icon">📈</div>
+  <div class="stat-num" style="color:#ef4444">9</div>
+  <div class="stat-label">行业动态</div>
+</div>
+<div class="stat-card" onclick="filterCategory('技术教程')" style="border-top: 3px solid #3b82f6">
+  <div class="stat-icon">📚</div>
+  <div class="stat-num" style="color:#3b82f6">3</div>
+  <div class="stat-label">技术教程</div>
+</div>
+</div>
+
+<!-- 搜索 -->
+<div class="search-wrap">
+  <input type="text" class="search-box" placeholder="搜索标题或内容..." oninput="searchNews(this.value)" id="searchInput">
+</div>
+
+<!-- 分类过滤 -->
+<div class="filter-nav">
+  <button class="nav-btn active" onclick="filterCategory('all')">📋 全部 <span class="badge">93</span></button>
+  <button class="nav-btn" data-cat="国内AI技术" onclick="filterCategory('国内AI技术')">🇨🇳 国内AI技术 <span class="badge">12</span></button>
+<button class="nav-btn" data-cat="国外AI技术" onclick="filterCategory('国外AI技术')">🌍 国外AI技术 <span class="badge">12</span></button>
+<button class="nav-btn" data-cat="大模型" onclick="filterCategory('大模型')">🧠 大模型 <span class="badge">5</span></button>
+<button class="nav-btn" data-cat="AI应用" onclick="filterCategory('AI应用')">🤖 AI应用 <span class="badge">6</span></button>
+<button class="nav-btn" data-cat="图像/视频" onclick="filterCategory('图像/视频')">🎨 图像/视频 <span class="badge">1</span></button>
+<button class="nav-btn" data-cat="开源工具" onclick="filterCategory('开源工具')">🔧 开源工具 <span class="badge">1</span></button>
+<button class="nav-btn" data-cat="行业动态" onclick="filterCategory('行业动态')">📈 行业动态 <span class="badge">9</span></button>
+<button class="nav-btn" data-cat="技术教程" onclick="filterCategory('技术教程')">📚 技术教程 <span class="badge">3</span></button>
+
+</div>
+
+<!-- 新闻网格 -->
+<div class="news-grid" id="newsGrid">
+  
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392981.html" target="_blank" rel="noopener">中关村论坛“AI2026：向人立心，向实立命”特邀闭门会顺利举办</a>
+  
+  <p class="card-summary">中关村论坛“AI2026：向人立心，向实立命”特邀闭门会在中关村国际创新中心举行</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392981.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392948.html" target="_blank" rel="noopener">8.68万新车普及车位到车位，世界模型不吃高算力！零跑夯爆了</a>
+  
+  <p class="card-summary">零跑开始尝试在智能化上问鼎了</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392948.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392914.html" target="_blank" rel="noopener">GLM-5.1上线，编程表现贴Opus 4.6开大，Coding plan瞬间断货</a>
+  
+  <p class="card-summary">在编程能力上相比上一代GLM-5直接飙升近10分</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392914.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392903.html" target="_blank" rel="noopener">华为盘古大模型负责人王云鹤离职，被曝Agent创业</a>
+  
+  <p class="card-summary">曾获华为“十大发明”奖</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392903.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392900.html" target="_blank" rel="noopener">25.98万元起！智己LS8震撼开启预售，30万内享百万级跨代际体验</a>
+  
+  <p class="card-summary"></p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392900.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392896.html" target="_blank" rel="noopener">趋境科技发布ATaaS：全球领先的高效能AI Token生产服务平台</a>
+  
+  <p class="card-summary">揭秘硬件高投入≠高效 Token 产出</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392896.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392878.html" target="_blank" rel="noopener">杨植麟当主持人的大模型圆桌：张鹏罗福莉夏立雪都放开说了</a>
+  
+  <p class="card-summary">中国大模型顶流都来了！</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392878.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392835.html" target="_blank" rel="noopener">国产玩家亮剑世界模型！把全模态卷到顶后，天工AI不藏了</a>
+  
+  <p class="card-summary">“已迈入AI原生的平台经济时代”</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392835.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392828.html" target="_blank" rel="noopener">钉钉CLI开源！首批开放10项核心产品能力，原生支持ClaudeCode等</a>
+  
+  <p class="card-summary">国内首个CLI开源的国民级应用</p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392828.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.qbitai.com/2026/03/392819.html" target="_blank" rel="noopener">开会也能“装龙虾”？阶跃StepClaw承包GDPS 2026全场人气</a>
+  
+  <p class="card-summary"></p>
+  <div class="card-footer">
+    <span class="card-source">📡 量子位</span>
+    <a href="https://www.qbitai.com/2026/03/392819.html" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3738258350817540?f=rss" target="_blank" rel="noopener">「一人一天一部剧」时代降临，但AI短剧供给过剩不是末日｜专访巨日禄杰夫</a>
+  
+  <p class="card-summary">2026春节前，由字节跳动旗下视频生成模型Seedance2.0掀起的巨浪，正推动AI剧走向规模化落地。身在这场巨变中的短剧公司，或惊恐、焦虑，抑或面对新的机会热情高涨。 AI短剧创作平台巨日禄创始人杰夫预判，3—4月将成为行业关键节点，“...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3738258350817540?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国内AI技术">
+  <div class="card-header" style="border-left: 4px solid #e74c3c">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#e74c3c20; color:#e74c3c">🇨🇳 国内AI技术</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3741142695117059?f=rss" target="_blank" rel="noopener">曹操出行2025年业绩：首次调整后Q4盈利，迈向盈利性增长新阶段</a>
+  
+  <p class="card-summary">3月27日，曹操出行公布了2025年全年业绩���数据显示，公司业务范围已覆盖全国195座城市，2025年全年实现营收202亿元，同比增长38%；毛利率提升至9.4%，增加1.3个百分点。 更值得关注的是第四季度的财务数据——期内公司经调整...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3741142695117059?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/28/1134766/womans-uterus-kept-alive-outside-the-body-first/" target="_blank" rel="noopener">女性的子宫首次在体外存活</a>
+  <div class="card-title-en" title="A woman’s uterus has been kept alive outside the body for the first time">EN: A woman’s uterus has been kept alive outside the body for the first time</div>
+  <p class="card-summary">哈维尔·冈萨雷斯（ Javier González ）说：「把它想象成一个人体。我面前基本上是一个带轮子的金属盒子。它高约一米，让我想起餐厅里的不锈钢柜台</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/28/1134766/womans-uterus-kept-alive-outside-the-body-first/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/27/1134755/the-download-best-weather-forecasting-app-why-people-freeze-brains/" target="_blank" rel="noopener">下载：互联网上最好的天气应用程序，以及为什么人们会冻结自己的大脑</a>
+  <div class="card-title-en" title="The Download: the internet’s best weather app, and why people freeze their brains">EN: The Download: the internet’s best weather app, and why people freeze their brain…</div>
+  <p class="card-summary">这是今天的The Download版本，我们的工作日时事通讯，提供有关技术世界每日发生的事情的信息。几个滑雪爱好者如何打造互联网上最好的</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/27/1134755/the-download-best-weather-forecasting-app-why-people-freeze-brains/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/27/1134705/cryonics-store-bodies-brains-after-death/" target="_blank" rel="noopener">这就是为什么有些人选择人体冷冻来储存他们死后的身体和大脑</a>
+  <div class="card-title-en" title="Here’s why some people choose cryonics to store their bodies and brains after death">EN: Here’s why some people choose cryonics to store their bodies and brains after de…</div>
+  <p class="card-summary">本周，我报道了一些相当不寻常的研究，重点是L. Stephen Coles的大脑。Coles是一名老年病学家，于2014年死于胰腺癌。他花了h的后半部分</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/27/1134705/cryonics-store-bodies-brains-after-death/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/26/1134697/the-download-battery-ai-pivot-new-ai-tool-math/" target="_blank" rel="noopener">下载：电池转向人工智能，重写数学</a>
+  <div class="card-title-en" title="The Download: a battery pivot to AI, and rewriting math">EN: The Download: a battery pivot to AI, and rewriting math</div>
+  <p class="card-summary">这是今天的The Download版本，我们的工作日时事通讯，提供有关技术世界每日发生的事情的信息。这家电池公司为什么要转向AI Q</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/26/1134697/the-download-battery-ai-pivot-new-ai-tool-math/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/26/1134470/the-snow-gods-how-a-couple-of-ski-bums-built-the-internets-best-weather-app/" target="_blank" rel="noopener">雪神：几个滑雪爱好者如何构建互联网上最好的天气应用程序</a>
+  <div class="card-title-en" title="The snow gods: How a couple of ski bums built the internet’s best weather app">EN: The snow gods: How a couple of ski bums built the internet’s best weather app</div>
+  <p class="card-summary">对于滑雪者和滑雪板运动员来说，最好的降雪预报应用程序不是来自任何联邦政府资助的天气服务。也没有来自任何知名品牌。这是一家独立的应用程序初创公司，利用g</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/26/1134470/the-snow-gods-how-a-couple-of-ski-bums-built-the-internets-best-weather-app/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/26/1134677/gas-prices-electric-vehicles/" target="_blank" rel="noopener">Are high gas prices good news for EVs? It’s complicated.</a>
+  
+  <p class="card-summary">I live in a dense city with plentiful public transportation options and limited parking, so I don’t own a car. I’m often...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/26/1134677/gas-prices-electric-vehicles/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/25/1134664/roundtables-the-next-era-of-space-exploration/" target="_blank" rel="noopener">Roundtables: The Next Era of Space Exploration</a>
+  
+  <p class="card-summary">Listen to the session or watch below Whether it&#8217;s the race to find life on Mars, the campaign to outsmart killer a...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/25/1134664/roundtables-the-next-era-of-space-exploration/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/25/1134642/this-startup-wants-to-change-how-mathematicians-do-math/" target="_blank" rel="noopener">This startup wants to change how mathematicians do math</a>
+  
+  <p class="card-summary">Axiom Math, a startup based in Palo Alto, California, has released a free new AI tool for mathematicians, designed to di...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/25/1134642/this-startup-wants-to-change-how-mathematicians-do-math/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/25/1134636/the-download-reawakening-frozen-brains-and-the-ai-hype-index-returns/" target="_blank" rel="noopener">The Download: reawakening frozen brains, and the AI Hype Index returns</a>
+  
+  <p class="card-summary">This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going o...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/25/1134636/the-download-reawakening-frozen-brains-and-the-ai-hype-index-returns/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.wired.com/story/made-in-china-ai-research-is-starting-to-split-along-geopolitical-lines/" target="_blank" rel="noopener">AI Research Is Getting Harder to Separate From Geopolitics</a>
+  
+  <p class="card-summary">A policy change announced by NeurIPS, the world’s leading AI research conference, drew widespread backlash from Chinese ...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Wired AI</span>
+    <a href="https://www.wired.com/story/made-in-china-ai-research-is-starting-to-split-along-geopolitical-lines/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.wired.com/story/apple-50-year-anniversary-artificial-intelligence-iphone/" target="_blank" rel="noopener">Apple Still Plans to Sell iPhones When It Turns 100</a>
+  
+  <p class="card-summary">As the tech giant turns 50, WIRED spoke to executives about how they plan to win in the AI era.</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Wired AI</span>
+    <a href="https://www.wired.com/story/apple-50-year-anniversary-artificial-intelligence-iphone/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="国外AI技术">
+  <div class="card-header" style="border-left: 4px solid #2980b9">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#2980b920; color:#2980b9">🌍 国外AI技术</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.wired.com/story/a-new-ai-documentary-puts-ceos-in-the-hot-seat-but-goes-too-easy-on-them/" target="_blank" rel="noopener">The Latest AI Documentary Asks: Just How Scared Should We Be?</a>
+  
+  <p class="card-summary">The AI Doc: Or How I Became an Apocaloptimist seeks the middle ground on a polarizing technology—and ends up letting tec...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Wired AI</span>
+    <a href="https://www.wired.com/story/a-new-ai-documentary-puts-ceos-in-the-hot-seat-but-goes-too-easy-on-them/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="大模型">
+  <div class="card-header" style="border-left: 4px solid #6366f1">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#6366f120; color:#6366f1">🧠 大模型</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.theverge.com/ai-artificial-intelligence/902368/openai-sora-dead-ai-video-generation-competition" target="_blank" rel="noopener">Why OpenAI killed Sora</a>
+  
+  <p class="card-summary">On Tuesday morning, everything was business as usual at OpenAI. By the end of the day, the company had announced that it...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 The Verge AI</span>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/902368/openai-sora-dead-ai-video-generation-competition" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="大模型">
+  <div class="card-header" style="border-left: 4px solid #6366f1">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#6366f120; color:#6366f1">🧠 大模型</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.wired.com/story/i-asked-chatgpt-500-questions-here-are-the-ads-i-saw-most-often/" target="_blank" rel="noopener">I Asked ChatGPT 500 Questions. Here Are the Ads I Saw Most Often</a>
+  
+  <p class="card-summary">Ads are rolling out across the US on ChatGPT’s free tier. I asked OpenAI's bot 500 questions to see what these ads were ...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Wired AI</span>
+    <a href="https://www.wired.com/story/i-asked-chatgpt-500-questions-here-are-the-ads-i-saw-most-often/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="大模型">
+  <div class="card-header" style="border-left: 4px solid #6366f1">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#6366f120; color:#6366f1">🧠 大模型</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-27</span>
+  </div>
+  <a class="card-title" href="https://openai.com/index/stadler" target="_blank" rel="noopener">STADLER重塑了一家拥有230年历史的公司的知识工作</a>
+  <div class="card-title-en" title="STADLER reshapes knowledge work at a 230-year-old company">EN: STADLER reshapes knowledge work at a 230-year-old company</div>
+  <p class="card-summary">了解STADLER如何使用ChatGPT转变650名员工的知识工作，节省时间并提高工作效率。</p>
+  <div class="card-footer">
+    <span class="card-source">📡 OpenAI Blog</span>
+    <a href="https://openai.com/index/stadler" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="大模型">
+  <div class="card-header" style="border-left: 4px solid #6366f1">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#6366f120; color:#6366f1">🧠 大模型</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-26</span>
+  </div>
+  <a class="card-title" href="https://www.theverge.com/ai-artificial-intelligence/902085/google-gemini-import-memory-chat-history" target="_blank" rel="noopener">Google is making it easier to import another AI’s memory into Gemini</a>
+  
+  <p class="card-summary">After Anthropic updated its tool for copying another AI's memory into Claude earlier this month, Google Gemini is rollin...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 The Verge AI</span>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/902085/google-gemini-import-memory-chat-history" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="大模型">
+  <div class="card-header" style="border-left: 4px solid #6366f1">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#6366f120; color:#6366f1">🧠 大模型</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-26</span>
+  </div>
+  <a class="card-title" href="https://www.theverge.com/tech/902048/apple-siri-ai-chatbot-update-ios-27" target="_blank" rel="noopener">Apple will reportedly allow other AI chatbots to plug into Siri</a>
+  
+  <p class="card-summary">Apple's iOS 27 update will allow users to choose the AI chatbot they want to link with Siri. That's according to a repor...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 The Verge AI</span>
+    <a href="https://www.theverge.com/tech/902048/apple-siri-ai-chatbot-update-ios-27" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="AI应用">
+  <div class="card-header" style="border-left: 4px solid #06b6d4">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#06b6d420; color:#06b6d4">🤖 AI应用</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.wired.com/story/openclaw-ai-agent-manipulation-security-northeastern-study/" target="_blank" rel="noopener">OpenClaw Agents Can Be Guilt-Tripped Into Self-Sabotage</a>
+  
+  <p class="card-summary">In a controlled experiment, OpenClaw agents proved prone to panic and vulnerable to manipulation. They even disabled the...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Wired AI</span>
+    <a href="https://www.wired.com/story/openclaw-ai-agent-manipulation-security-northeastern-study/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="AI应用">
+  <div class="card-header" style="border-left: 4px solid #06b6d4">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#06b6d420; color:#06b6d4">🤖 AI应用</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/what-the-bits-over-random-metric-changed-in-how-i-think-about-rag-and-agents/" target="_blank" rel="noopener">What the Bits-over-Random Metric Changed in How I Think About RAG and Agents</a>
+  
+  <p class="card-summary">Why retrieval that looks excellent on paper can still behave like noise in real RAG and agent workflows The post What th...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/what-the-bits-over-random-metric-changed-in-how-i-think-about-rag-and-agents/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="AI应用">
+  <div class="card-header" style="border-left: 4px solid #06b6d4">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#06b6d420; color:#06b6d4">🤖 AI应用</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/building-human-in-the-loop-agentic-workflows/" target="_blank" rel="noopener">Building Human-In-The-Loop Agentic Workflows</a>
+  
+  <p class="card-summary">Understanding how to set up human-in-the-loop (HITL) agentic workflows in LangGraph The post Building Human-In-The-Loop ...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/building-human-in-the-loop-agentic-workflows/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="AI应用">
+  <div class="card-header" style="border-left: 4px solid #06b6d4">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#06b6d420; color:#06b6d4">🤖 AI应用</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/production-ready-llm-agents-a-comprehensive-framework-for-offline-evaluation/" target="_blank" rel="noopener">Production-Ready LLM Agents: A Comprehensive Framework for Offline Evaluation</a>
+  
+  <p class="card-summary">We’ve become remarkably good at building sophisticated agent systems, but we haven’t developed the same rigor around pro...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/production-ready-llm-agents-a-comprehensive-framework-for-offline-evaluation/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="AI应用">
+  <div class="card-header" style="border-left: 4px solid #06b6d4">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#06b6d420; color:#06b6d4">🤖 AI应用</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3741924007461128?f=rss" target="_blank" rel="noopener">9点1氪｜“华人神探”李昌钰去世；罗技为“一降价你像狗一样跑来”广告语道歉；寿司郎就餐需出示手机SIM卡尾号</a>
+  
+  <p class="card-summary">今日热点导览 前阿里千问负责人林俊旸离职后首发长文：从训练模型转向训练智能体 九号公司：与泡泡玛特达成合作，联名电动车将于4月推出 苹果公司或将改变战略，向外部人工智能助手开放Siri 多位即将卸任的CEO将人工智能列为决定离职的原因之一 ...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3741924007461128?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="AI应用">
+  <div class="card-header" style="border-left: 4px solid #06b6d4">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#06b6d420; color:#06b6d4">🤖 AI应用</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-27</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3740893801824512?f=rss" target="_blank" rel="noopener">杨植麟/张鹏/夏立雪/罗福莉/黄超，谈龙虾，谈“Token经济学”</a>
+  
+  <p class="card-summary">文｜周鑫雨&nbsp;王欣逸 钟楚笛 编辑｜周鑫雨 Token，在技术语境下，是模型处理文本时的最小单位；在商业语境下，则成了AI服务最主流的计费方式。 近期，让Token被黄仁勋、吴泳铭等人，拔高到“经济学”概念的导火索，是当下全球最火的...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3740893801824512?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="图像/视频">
+  <div class="card-header" style="border-left: 4px solid #f59e0b">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#f59e0b20; color:#f59e0b">🎨 图像/视频</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.theverge.com/ai-artificial-intelligence/900400/tiktok-ai-ads-labels-samsung-disclosure" target="_blank" rel="noopener">TikTok&#8217;s policy for AI ads isn&#8217;t working</a>
+  
+  <p class="card-summary">I've been struggling to tell whether the ads appearing in my TikTok feeds have been made with generative AI tools. As so...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 The Verge AI</span>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/900400/tiktok-ai-ads-labels-samsung-disclosure" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="开源工具">
+  <div class="card-header" style="border-left: 4px solid #10b981">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#10b98120; color:#10b981">🔧 开源工具</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/the-complete-guide-to-ai-implementation-for-chief-data-ai-officers-in-2026/" target="_blank" rel="noopener">The Complete Guide to AI Implementation for Chief Data & AI Officers in 2026</a>
+  
+  <p class="card-summary">How to leverage a framework to effectively prioritize AI Initiatives to rapidly accelerate growth and efficiency The pos...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/the-complete-guide-to-ai-implementation-for-chief-data-ai-officers-in-2026/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://www.technologyreview.com/2026/03/25/1134657/battery-company-ai-pivot-ses/" target="_blank" rel="noopener">Why this battery company is pivoting to AI</a>
+  
+  <p class="card-summary">Qichao Hu doesn’t mince words about how he sees the state of the battery industry. “Almost every Western battery company...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 MIT Tech Review AI</span>
+    <a href="https://www.technologyreview.com/2026/03/25/1134657/battery-company-ai-pivot-ses/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3741100948029448?f=rss" target="_blank" rel="noopener">业绩快报 | 茶百道2025年业绩报：新品业绩贡献超30%，部分门店咖啡日售超百杯</a>
+  
+  <p class="card-summary">文｜ 王熠 3月27日，茶百道发布2025年业绩报告，公司总年度GMV达到161.8亿元，同比增长11%；单店日均GMV较2024年提升10%。 自2025年二季度起，外卖大战重点围绕“咖啡及新茶饮”赛道展开。然而在第三季度后，各平台的补贴...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3741100948029448?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/newsflashes/3742129946935296?f=rss" target="_blank" rel="noopener">国家数据局已新设国际数据治理合作司</a>
+  
+  <p class="card-summary">近日，国家数据局官网公布的《国家数据局2026年度部门预算》披露，国家数据局共有行政单位1个，为机关本级，内设6个司：综合司、政策和规划司、数据资源司、数字经济司、数字科技和基础设施建设司、国际数据治理合作司。局属事业单位1个，为国家数据发...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/newsflashes/3742129946935296?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/newsflashes/3742118900072708?f=rss" target="_blank" rel="noopener">雄安“人工智能+”产业生态融合发展论坛举行</a>
+  
+  <p class="card-summary">3月28日，2026中关村论坛平行论坛——雄安“人工智能+”产业生态融合发展论坛在雄安新区举行。本次论坛作为2026年中关村论坛唯一京外平行论坛，汇聚院士专家、企业及投资机构代表等300多位嘉宾。集中展示了京雄两地推动人工智能产业协同的创新...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/newsflashes/3742118900072708?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/newsflashes/3742008061886728?f=rss" target="_blank" rel="noopener">富士康旗下富储科能即将发布储能新品</a>
+  
+  <p class="card-summary">3月28日，富士康旗下储能品牌富储科能宣布，将于3月31日15时举办2026年多元化应用场景工商业储能系统新品发布会。</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/newsflashes/3742008061886728?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-27</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3737878513844224?f=rss" target="_blank" rel="noopener">氪星晚报｜菜鸟集团与泰国正大集团旗下CP AXTRA签署战略合作协议；平头哥镇岳510出货量超50万片，多家存储公司SSD已搭载该芯片；猎户星空推出AI Agent服务机器人</a>
+  
+  <p class="card-summary">大公司： 日本ispace公司将美国国家航空航天局（NASA）资助的登月任务推迟至2030年 日本航天器初创企业ispace周五表示，在两次登月着陆器任务失败后，公司进行战略调整，将把一项由美国政府资助的月球探测任务再度推迟至2030年，并...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3737878513844224?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-27</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3740850993037312?f=rss" target="_blank" rel="noopener">从单季到全年盈利，知乎迎来估值重估</a>
+  
+  <p class="card-summary">作者 | 黄绎达 编辑 | 张帆 3月25日，知乎（证券代码：ZH.N；2039.HK）发布了2025年全年业绩。 知乎2025年财报最核心的亮点， 是首次实现全年非公认会计准则（Non-GAAP）盈利， 对应的全年经调整净利润为3790万...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3740850993037312?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge domestic">🇨🇳 国内</span>
+    </div>
+    <span class="card-date">2026-03-27</span>
+  </div>
+  <a class="card-title" href="https://36kr.com/p/3740899945136130?f=rss" target="_blank" rel="noopener">对标英伟达EgoScale数据路径，清华系孵化星忆科技拿到首轮融资</a>
+  
+  <p class="card-summary">文｜ 任倩 具身数据层的全球竞赛正在迅速升温。NVIDIA Research在2026年发布EgoScale数据与训练框架，在Ego-centric人类操作视频上训练VLA模型，用 20,854小时带动作标注的第一人称人类视频，观察到数据规...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 36氪AI</span>
+    <a href="https://36kr.com/p/3740899945136130?f=rss" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="行业动态">
+  <div class="card-header" style="border-left: 4px solid #ef4444">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#ef444420; color:#ef4444">📈 行业动态</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-26</span>
+  </div>
+  <a class="card-title" href="https://www.theverge.com/policy/902140/david-sacks-out-ai-crypto-czar" target="_blank" rel="noopener">David Sacks is no longer the White House AI and Crypto Czar</a>
+  
+  <p class="card-summary">David Sacks, the venture capitalist and tech billionaire who'd become Silicon Valley's primary advocate inside the White...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 The Verge AI</span>
+    <a href="https://www.theverge.com/policy/902140/david-sacks-out-ai-crypto-czar" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="技术教程">
+  <div class="card-header" style="border-left: 4px solid #3b82f6">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#3b82f620; color:#3b82f6">📚 技术教程</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/building-a-production-grade-multi-node-training-pipeline-with-pytorch-ddp/" target="_blank" rel="noopener">Building a Production-Grade Multi-Node Training Pipeline with PyTorch DDP</a>
+  
+  <p class="card-summary">A practical, code-driven guide to scaling deep learning across machines — from NCCL process groups to gradient synchroni...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/building-a-production-grade-multi-node-training-pipeline-with-pytorch-ddp/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="技术教程">
+  <div class="card-header" style="border-left: 4px solid #3b82f6">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#3b82f620; color:#3b82f6">📚 技术教程</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/how-to-make-claude-code-improve-from-its-mistakes/" target="_blank" rel="noopener">How to Make Claude Code Improve from its Own Mistakes</a>
+  
+  <p class="card-summary">Supercharge Claude Code with continual learning The post How to Make Claude Code Improve from its Own Mistakes appeared ...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/how-to-make-claude-code-improve-from-its-mistakes/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+<div class="news-card" data-category="技术教程">
+  <div class="card-header" style="border-left: 4px solid #3b82f6">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="card-cat" style="background:#3b82f620; color:#3b82f6">📚 技术教程</span>
+      <span class="region-badge foreign">🌍 国外</span>
+    </div>
+    <span class="card-date">2026-03-28</span>
+  </div>
+  <a class="card-title" href="https://towardsdatascience.com/prompt-caching-with-openai-api-full-hands-on-python-tutorial/" target="_blank" rel="noopener">Prompt Caching with the OpenAI API: A Full Hands-On Python tutorial</a>
+  
+  <p class="card-summary">A step-by-step guide to making your OpenAI apps faster, cheaper, and more efficient The post Prompt Caching with the Ope...</p>
+  <div class="card-footer">
+    <span class="card-source">📡 Towards Data Science</span>
+    <a href="https://towardsdatascience.com/prompt-caching-with-openai-api-full-hands-on-python-tutorial/" target="_blank" class="card-read-btn">阅读全文 →</a>
+  </div>
+</div>
+</div>
+<div class="empty-state" id="emptyState">
+  <div style="font-size:3rem">🔍</div>
+  <p style="margin-top:12px">没有找到相关内容</p>
+</div>
+
+<!-- 页脚 -->
+<footer>
+  <p>🤖 AI技术简报 · 每日自动采集更新</p>
+  <p style="margin-top:8px; opacity:0.6">数据来源：OpenAI · Google AI · DeepMind · Hugging Face · arXiv · MIT Tech Review 等</p>
+</footer>
+
+<script>
+  let currentCategory = 'all';
+  let currentSearch = '';
+
+  function filterCategory(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    event && event.target && event.target.classList.add('active');
+    applyFilter();
+  }
+
+  function searchNews(q) {
+    currentSearch = q.toLowerCase();
+    applyFilter();
+  }
+
+  function applyFilter() {
+    const cards = document.querySelectorAll('.news-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const cat = card.dataset.category;
+      const text = card.textContent.toLowerCase();
+      const catMatch = currentCategory === 'all' || cat === currentCategory;
+      const searchMatch = !currentSearch || text.includes(currentSearch);
+      if (catMatch && searchMatch) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('emptyState').classList.toggle('show', visible === 0);
+  }
+
+  // 卡片渐入动画延迟
+  document.querySelectorAll('.news-card').forEach((card, i) => {
+    card.style.animationDelay = (i * 0.04) + 's';
+  });
+</script>
+</body>
+</html>
